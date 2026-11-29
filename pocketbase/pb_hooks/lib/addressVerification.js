@@ -158,6 +158,7 @@ function notifyAdminsOfNewNeighbour(user) {
   );
   const name = escapeHtml(user.getString("name"));
   const email = escapeHtml(user.getString("email"));
+  const settings = $app.settings();
   const link = `${require(`${__hooks}/lib/email`).getAppUrl()}/admin/neighbours`;
 
   const text =
