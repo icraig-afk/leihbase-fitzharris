@@ -64,6 +64,58 @@ const ReservationCancellationLocationVars = /** @type {const} */ ([
   "RESERVATION_END",
 ]);
 
+// Reservation requests, at locations where a manager accepts or rejects each
+// reservation
+
+const ReservationRequestVars = /** @type {const} */ ([
+  "APP_URL",
+  "USER_NAME",
+  "LOCATION_NAME",
+  "PRODUCT_URL",
+  "PRODUCT_NAME",
+  "RESERVATION_START",
+  "RESERVATION_END",
+  "EXPIRY_DATE",
+]);
+
+const ReservationRequestLocationVars = /** @type {const} */ ([
+  "APP_URL",
+  "USER_NAME",
+  "USER_EMAIL",
+  "LOCATION_NAME",
+  "PRODUCT_URL",
+  "PRODUCT_NAME",
+  "RESERVATION_START",
+  "RESERVATION_END",
+  "MESSAGE",
+  "ACCEPT_URL",
+  "REJECT_URL",
+  "EXPIRY_DATE",
+]);
+
+const ReservationDecisionVars = /** @type {const} */ ([
+  "APP_URL",
+  "USER_NAME",
+  "LOCATION_NAME",
+  "LOCATION_EMAIL",
+  "LOCATION_ADDRESS",
+  "PRODUCT_URL",
+  "PRODUCT_NAME",
+  "RESERVATION_START",
+  "RESERVATION_END",
+  "DECISION_NOTE",
+]);
+
+const ReservationExpiredVars = /** @type {const} */ ([
+  "APP_URL",
+  "USER_NAME",
+  "LOCATION_NAME",
+  "PRODUCT_URL",
+  "PRODUCT_NAME",
+  "RESERVATION_START",
+  "RESERVATION_END",
+]);
+
 const emailTemplateVars = {
   reservation_confirmation: ReservationConfirmationVars,
   reservation_confirmation_location: ReservationConfirmationLocationVars,
@@ -71,6 +123,12 @@ const emailTemplateVars = {
   reservation_end_reminder: ReservationEndReminderVars,
   cancellation_confirmation: CancellationConfirmationVars,
   reservation_cancellation_location: ReservationCancellationLocationVars,
+  reservation_request: ReservationRequestVars,
+  reservation_request_location: ReservationRequestLocationVars,
+  reservation_request_reminder_location: ReservationRequestLocationVars,
+  reservation_accepted: ReservationDecisionVars,
+  reservation_rejected: ReservationDecisionVars,
+  reservation_expired: ReservationExpiredVars,
 };
 
 /**
@@ -81,6 +139,12 @@ const emailTemplateVars = {
  *  reservation_end_reminder: (typeof ReservationEndReminderVars)[number];
  *  cancellation_confirmation: (typeof CancellationConfirmationVars)[number];
  *  reservation_cancellation_location: (typeof ReservationCancellationLocationVars)[number];
+ *  reservation_request: (typeof ReservationRequestVars)[number];
+ *  reservation_request_location: (typeof ReservationRequestLocationVars)[number];
+ *  reservation_request_reminder_location: (typeof ReservationRequestLocationVars)[number];
+ *  reservation_accepted: (typeof ReservationDecisionVars)[number];
+ *  reservation_rejected: (typeof ReservationDecisionVars)[number];
+ *  reservation_expired: (typeof ReservationExpiredVars)[number];
  * }} EmailTemplateVars
  **/
 
@@ -297,6 +361,12 @@ function generatePreviewVars(locale) {
     START_HOUR: "10:00",
     END_HOUR: "18:00",
     MESSAGE: "This is a test message from the user.",
+    LOCATION_EMAIL: "store@example.com",
+    LOCATION_ADDRESS: "Example Street 1",
+    ACCEPT_URL: "https://example.com/admin/store/requests/123?decision=accept",
+    REJECT_URL: "https://example.com/admin/store/requests/123?decision=reject",
+    EXPIRY_DATE: formatDate(new Date("2024-01-12"), locale),
+    DECISION_NOTE: "Any evening this week works for me.",
   };
 }
 

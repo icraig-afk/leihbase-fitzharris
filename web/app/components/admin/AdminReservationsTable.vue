@@ -64,6 +64,17 @@
           <td>
             <span class="user">
               {{ reservation.expand?.user?.name }}
+              <!-- A reservation request, waiting for a decision -->
+              <span
+                v-if="
+                  reservation.confirmation === 'pending' &&
+                  !reservation.cancelled
+                "
+                class="request-tag"
+                data-testid="reservation-request-tag"
+              >
+                {{ t("request") }}
+              </span>
               <!-- Show red icon when the borrow agreement has not been accepted yet -->
               <span
                 v-if="getAcceptance(reservation) === null"
@@ -129,6 +140,14 @@ function handleReservationClick(reservation: Reservation) {
 </script>
 
 <style scoped lang="scss">
+.request-tag {
+  margin-left: var(--spacing-1);
+  padding: 0.125rem 0.333rem;
+  border: 1px solid currentColor;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+  line-height: 1;
+}
 table {
   min-width: 100%;
 }
@@ -206,6 +225,7 @@ sl-tooltip :deep(ol) {
 <i18n lang="json">
 {
   "en": {
+    "request": "Request",
     "start": "Start",
     "end": "End",
     "product": "Product",
@@ -217,6 +237,7 @@ sl-tooltip :deep(ol) {
     "borrow_agreement_not_accepted": "Borrowing terms not accepted"
   },
   "de": {
+    "request": "Anfrage",
     "start": "Start",
     "end": "Ende",
     "product": "Produkt",

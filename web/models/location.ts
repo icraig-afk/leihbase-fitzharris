@@ -16,4 +16,10 @@ export type Location = RecordModel & {
   reservation_start_limit: number;
   borrow_agreement: string;
   borrow_agreement_optional: boolean;
+  /** Reservations are requests, which a manager accepts or rejects */
+  reservation_confirmation?: boolean;
+  /** Days until managers are reminded of an unanswered request, 0 for 2 */
+  confirmation_reminder_days?: number;
+  /** Days until an unanswered request expires, 0 for 4 */
+  confirmation_expiry_days?: number;
 };

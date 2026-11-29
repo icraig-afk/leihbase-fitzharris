@@ -44,6 +44,12 @@ function sendReminders(location, type) {
 
   const locale = $os.getenv("CONFIG_LOCALE") || "en";
 
+  // At locations where a manager confirms each reservation, the borrower
+  // arranges the pick-up with them, so there is no pick-up reminder
+  if (type === "start" && location.getBool("reservation_confirmation")) {
+    return;
+  }
+
   // Get reservations starting or ending tomorrow
   const startOfToday = startOfDate(new Date());
   const startOfTomorrow = startOfDate(addDays(new Date(), 1));

@@ -24,8 +24,31 @@
 
     <!-- Cancelation status warning -->
     <Alert v-if="props.reservation?.cancelled" variant="warning">{{
-      t("reservation_is_cancelled")
+      t(
+        props.reservation.confirmation === "rejected"
+          ? "request.rejected"
+          : props.reservation.confirmation === "expired"
+            ? "request.expired"
+            : "reservation_is_cancelled"
+      )
     }}</Alert>
+    <!-- A reservation request, waiting for a decision -->
+    <Alert
+      v-else-if="props.reservation?.confirmation === 'pending'"
+      variant="info"
+      data-testid="reservation-drawer-request"
+    >
+      {{ t("request.pending") }}
+      <div class="request-actions">
+        <Button
+          size="sm"
+          :to="`/admin/${location.slug}/requests/${props.reservation.id}`"
+          data-testid="reservation-drawer-decide"
+        >
+          {{ t("request.decide") }}
+        </Button>
+      </div>
+    </Alert>
 
     <form @submit.prevent="handleSubmit">
       <!-- Product picker -->
@@ -412,6 +435,9 @@ const acceptanceDialog = ref<"record" | "remove" | null>(null);
 </script>
 
 <style scoped>
+.request-actions {
+  margin-top: var(--spacing-2);
+}
 form {
   display: flex;
   flex-direction: column;
@@ -499,6 +525,12 @@ footer {
 <i18n lang="json">
 {
   "en": {
+    "request": {
+      "pending": "Request: waiting for your decision.",
+      "decide": "Accept or decline",
+      "rejected": "This request was declined.",
+      "expired": "This request expired, as it wasn't answered in time."
+    },
     "new": "New Reservation",
     "edit": "Edit Reservation",
     "reservation_is_cancelled": "This reservation is cancelled",
@@ -544,6 +576,12 @@ footer {
     }
   },
   "de": {
+    "request": {
+      "pending": "Anfrage: wartet auf deine Entscheidung.",
+      "decide": "Annehmen oder ablehnen",
+      "rejected": "Diese Anfrage wurde abgelehnt.",
+      "expired": "Diese Anfrage ist verfallen, da sie nicht rechtzeitig beantwortet wurde."
+    },
     "new": "Neue Reservierung",
     "edit": "Reservierung bearbeiten",
     "reservation_is_cancelled": "Diese Reservierung ist annuliert",

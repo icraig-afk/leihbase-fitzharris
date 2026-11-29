@@ -45,6 +45,24 @@
         <option value="reservation_cancellation_location">
           {{ g("email_templates.reservation_cancellation_location") }}
         </option>
+        <option value="reservation_request">
+          {{ g("email_templates.reservation_request") }}
+        </option>
+        <option value="reservation_request_location">
+          {{ g("email_templates.reservation_request_location") }}
+        </option>
+        <option value="reservation_request_reminder_location">
+          {{ g("email_templates.reservation_request_reminder_location") }}
+        </option>
+        <option value="reservation_accepted">
+          {{ g("email_templates.reservation_accepted") }}
+        </option>
+        <option value="reservation_rejected">
+          {{ g("email_templates.reservation_rejected") }}
+        </option>
+        <option value="reservation_expired">
+          {{ g("email_templates.reservation_expired") }}
+        </option>
       </Select>
 
       <Switch

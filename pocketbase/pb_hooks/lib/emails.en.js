@@ -77,4 +77,103 @@ Item: <a href="{PRODUCT_URL}">{PRODUCT_NAME}</a><br>
 Start: {RESERVATION_START}<br>
 End: {RESERVATION_END}`,
   },
+  reservation_request: {
+    subject: "Reservation request for '{PRODUCT_NAME}'",
+    html: `Hi {USER_NAME},<br>
+<br>
+thanks for your request to borrow "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" from {RESERVATION_START} to {RESERVATION_END}.<br>
+<br>
+{LOCATION_NAME} will accept or decline it, and we'll email you their answer. If there's no answer by {EXPIRY_DATE}, the request expires and the item is free again.<br>
+<br>
+You can cancel the request anytime in your <a href="{APP_URL}/reservations">reservation overview</a>.<br>
+<br>
+Best regards,<br>
+The {LOCATION_NAME} team`,
+  },
+  reservation_request_location: {
+    subject: "Reservation request: {USER_NAME} - {PRODUCT_NAME}",
+    html: `Hi,<br>
+<br>
+{USER_NAME} (<a href="mailto:{USER_EMAIL}">{USER_EMAIL}</a>) would like to borrow an item. Please accept or decline the request.<br>
+<br>
+<strong>Details</strong><br>
+Location: {LOCATION_NAME}<br>
+Item: <a href="{PRODUCT_URL}">{PRODUCT_NAME}</a><br>
+Start: {RESERVATION_START}<br>
+End: {RESERVATION_END}<br>
+{#if MESSAGE}
+<br>
+{USER_NAME} writes:<br>
+<blockquote>
+{MESSAGE}<br>
+</blockquote>
+{/if}
+<br>
+<a href="{ACCEPT_URL}">Accept</a> &nbsp;|&nbsp; <a href="{REJECT_URL}">Decline</a><br>
+<br>
+Without an answer, the request expires on {EXPIRY_DATE}.`,
+  },
+  reservation_request_reminder_location: {
+    subject: "Reminder: reservation request from {USER_NAME} - {PRODUCT_NAME}",
+    html: `Hi,<br>
+<br>
+{USER_NAME} (<a href="mailto:{USER_EMAIL}">{USER_EMAIL}</a>) is still waiting for an answer to their request to borrow "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" from {RESERVATION_START} to {RESERVATION_END}.<br>
+<br>
+<a href="{ACCEPT_URL}">Accept</a> &nbsp;|&nbsp; <a href="{REJECT_URL}">Decline</a><br>
+<br>
+Without an answer, the request expires on {EXPIRY_DATE}.`,
+  },
+  reservation_accepted: {
+    subject: "Reservation accepted: '{PRODUCT_NAME}'",
+    html: `Hi {USER_NAME},<br>
+<br>
+good news: {LOCATION_NAME} accepted your request to borrow "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" from {RESERVATION_START} to {RESERVATION_END}.<br>
+{#if DECISION_NOTE}
+<br>
+They write:<br>
+<blockquote>
+{DECISION_NOTE}<br>
+</blockquote>
+{/if}
+<br>
+Please get in touch with them to arrange the pick-up. You can reply to this email.<br>
+<br>
+<strong>{LOCATION_NAME}</strong><br>
+{#if LOCATION_EMAIL}Email: <a href="mailto:{LOCATION_EMAIL}">{LOCATION_EMAIL}</a><br>{/if}
+{#if LOCATION_ADDRESS}Address: {LOCATION_ADDRESS}<br>{/if}
+<br>
+You can cancel anytime in your <a href="{APP_URL}/reservations">reservation overview</a>.<br>
+<br>
+Best regards,<br>
+The {LOCATION_NAME} team`,
+  },
+  reservation_rejected: {
+    subject: "Reservation declined: '{PRODUCT_NAME}'",
+    html: `Hi {USER_NAME},<br>
+<br>
+unfortunately {LOCATION_NAME} can't lend you "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" from {RESERVATION_START} to {RESERVATION_END}.<br>
+{#if DECISION_NOTE}
+<br>
+They write:<br>
+<blockquote>
+{DECISION_NOTE}<br>
+</blockquote>
+{/if}
+<br>
+Maybe another location has one, or you can try other dates: <a href="{APP_URL}">browse the items</a>.<br>
+<br>
+Best regards,<br>
+The {LOCATION_NAME} team`,
+  },
+  reservation_expired: {
+    subject: "No answer to your request for '{PRODUCT_NAME}'",
+    html: `Hi {USER_NAME},<br>
+<br>
+{LOCATION_NAME} didn't answer your request to borrow "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" from {RESERVATION_START} to {RESERVATION_END} in time, so the request has expired.<br>
+<br>
+Maybe another location has one, or you can try again: <a href="{APP_URL}">browse the items</a>.<br>
+<br>
+Best regards,<br>
+The {LOCATION_NAME} team`,
+  },
 };

@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { getReservationStatus } from "@@/lib/reservation";
+import { getReservationStatus, isClosed } from "@@/lib/reservation";
 import type { Location } from "@@/models/location";
 import type { Product } from "@@/models/product";
 import { ReservationStatus, type Reservation } from "@@/models/reservation";
@@ -126,7 +126,7 @@ const current = computed(() =>
   (data.value?.reservations || []).filter((reservation) => {
     if (
       getReservationStatus(reservation) !== ReservationStatus.Ended &&
-      getReservationStatus(reservation) !== ReservationStatus.Cancelled
+      !isClosed(getReservationStatus(reservation))
     ) {
       return true;
     }
@@ -138,7 +138,7 @@ const past = computed(() =>
   (data.value?.reservations || []).filter((reservation) => {
     if (
       getReservationStatus(reservation) === ReservationStatus.Ended ||
-      getReservationStatus(reservation) === ReservationStatus.Cancelled
+      isClosed(getReservationStatus(reservation))
     ) {
       return true;
     }
