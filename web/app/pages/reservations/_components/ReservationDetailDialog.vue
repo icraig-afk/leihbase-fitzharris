@@ -29,7 +29,8 @@
         <p
           v-if="
             status !== ReservationStatus.New &&
-            status !== ReservationStatus.Cancelled
+            status !== ReservationStatus.Pending &&
+            !isClosed(status)
           "
         >
           <strong>{{ t("deposit") }}</strong>
@@ -39,19 +40,41 @@
       </div>
     </div>
 
+    <Alert
+      v-if="reservation && requestText"
+      :variant="
+        status === ReservationStatus.Rejected ||
+        status === ReservationStatus.Expired
+          ? 'warning'
+          : 'info'
+      "
+      data-testid="reservation-request-status"
+    >
+      {{ requestText }}
+      <template v-if="reservation.decision_note">
+        <br />
+        <q>{{ reservation.decision_note }}</q>
+      </template>
+    </Alert>
+
     <Accordion v-if="reservation" :single="true" class="accordion">
       <AccordionItem id="reservation-dialog-cancel">
         <AccordionTrigger
           :disabled="
             status === ReservationStatus.Ended ||
             status === ReservationStatus.Overdue ||
-            status === ReservationStatus.Cancelled
+            isClosed(status)
           "
         >
           {{ t("cancel_trigger") }}
         </AccordionTrigger>
         <AccordionContent>
-          <div v-if="status === ReservationStatus.New">
+          <div
+            v-if="
+              status === ReservationStatus.New ||
+              status === ReservationStatus.Pending
+            "
+          >
             <p>{{ t("cancel_text") }}</p>
             <Button
               v-if="
@@ -94,7 +117,7 @@
           :disabled="
             status === ReservationStatus.Ended ||
             status === ReservationStatus.Overdue ||
-            status === ReservationStatus.Cancelled
+            isClosed(status)
           "
           >{{ t("change_period_trigger") }}</AccordionTrigger
         >
@@ -108,7 +131,7 @@
 
 <script setup lang="ts">
 import { formatDate } from "@@/lib/date";
-import { getReservationStatus } from "@@/lib/reservation";
+import { getReservationStatus, isClosed } from "@@/lib/reservation";
 import type { Location } from "@@/models/location";
 import type { Product } from "@@/models/product";
 import { ReservationStatus, type Reservation } from "@@/models/reservation";
@@ -149,6 +172,26 @@ watch(
     open.value = !!newValue;
   }
 );
+
+// Where a reservation request stands, at locations where a manager confirms
+// each reservation
+const requestText = computed(() => {
+  const name = props.location?.name || "";
+  switch (props.reservation?.confirmation) {
+    case "pending":
+      return status.value === ReservationStatus.Pending
+        ? t("request.pending", { location: name })
+        : "";
+    case "accepted":
+      return t("request.accepted", { location: name });
+    case "rejected":
+      return t("request.rejected", { location: name });
+    case "expired":
+      return t("request.expired", { location: name });
+    default:
+      return "";
+  }
+});
 
 const status = computed<ReservationStatus | null>(() => {
   if (props.reservation) {
@@ -196,6 +239,12 @@ const {
 {
   "en": {
     "title": "Reservation",
+    "request": {
+      "pending": "Waiting for {location} to accept your request. You'll get an email with their answer.",
+      "accepted": "{location} accepted your request. Get in touch with them to arrange the pick-up.",
+      "rejected": "{location} declined your request.",
+      "expired": "{location} didn't answer your request in time."
+    },
     "product": "Product",
     "location": "Location",
     "borrow_period": "Borrow period",
@@ -209,6 +258,12 @@ const {
   },
   "de": {
     "title": "Reservierung",
+    "request": {
+      "pending": "Wartet darauf, dass {location} deine Anfrage annimmt. Du bekommst die Antwort per E-Mail.",
+      "accepted": "{location} hat deine Anfrage angenommen. Meldet euch, um die Abholung zu vereinbaren.",
+      "rejected": "{location} hat deine Anfrage abgelehnt.",
+      "expired": "{location} hat nicht rechtzeitig auf deine Anfrage geantwortet."
+    },
     "product": "Gegenstand",
     "location": "Standort",
     "borrow_period": "Leihfrist",

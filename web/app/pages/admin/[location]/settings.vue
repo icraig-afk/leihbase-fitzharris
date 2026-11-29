@@ -112,6 +112,39 @@
       </AdminSection>
 
       <AdminSection
+        :title="t('confirmation.title')"
+        :description="t('confirmation.description')"
+      >
+        <Switch
+          id="reservation-confirmation"
+          v-model="isConfirmation"
+          :label="t('confirmation.label')"
+          :description="t('confirmation.help')"
+          data-testid="reservation-confirmation-switch"
+        />
+        <template v-if="isConfirmation">
+          <Input
+            name="confirmation_reminder_days"
+            type="number"
+            :label="t('confirmation.reminder-days.label')"
+            :description="t('confirmation.reminder-days.description')"
+            :value="location.confirmation_reminder_days || 2"
+            :error="fieldError('confirmation_reminder_days')"
+            class="max-w"
+          />
+          <Input
+            name="confirmation_expiry_days"
+            type="number"
+            :label="t('confirmation.expiry-days.label')"
+            :description="t('confirmation.expiry-days.description')"
+            :value="location.confirmation_expiry_days || 4"
+            :error="fieldError('confirmation_expiry_days')"
+            class="max-w"
+          />
+        </template>
+      </AdminSection>
+
+      <AdminSection
         :title="t('borrow-agreement.title')"
         :description="t('borrow-agreement.description')"
       >
@@ -234,6 +267,7 @@ const { data: borrowAgreement } = await useAsyncData(
       : null
 );
 const isBorrowAgreementOptional = ref(location.value.borrow_agreement_optional);
+const isConfirmation = ref(!!location.value.reservation_confirmation);
 
 useHead({
   title: `${t("title")} | ${location.value.name}`,
@@ -255,6 +289,7 @@ async function handleSubmit(e: SubmitEvent) {
     "borrow_agreement_optional",
     isBorrowAgreementOptional.value ? "true" : "false"
   );
+  data.set("reservation_confirmation", isConfirmation.value ? "true" : "false");
 
   try {
     // First store the borrow_agreement (when changed), then send the id of the (new) borrow agreement along
@@ -320,6 +355,20 @@ async function handleSubmit(e: SubmitEvent) {
       "label": "Same day reservations",
       "description": "Allow a new reservation to start on the same day as the previous reservation ends"
     },
+    "confirmation": {
+      "title": "Reservation requests",
+      "description": "For locations without a store with reliable opening hours, e.g. items kept at people's homes.",
+      "label": "Reservations need confirmation",
+      "help": "A reservation is a request, which a manager of this location accepts or declines. The borrower then gets the location's contact details, to arrange the pick-up. There's no pick-up reminder.",
+      "reminder-days": {
+        "label": "Reminder after (days)",
+        "description": "Managers are reminded of an unanswered request after this many days."
+      },
+      "expiry-days": {
+        "label": "Expires after (days)",
+        "description": "An unanswered request expires after this many days, or at the latest on its start date. The borrower is told, and the item is free again."
+      }
+    },
     "borrow-agreement": {
       "title": "Borrowing terms",
       "description": "Users have to accept the borrowing terms of this location once. Leave empty to use the borrowing terms of the instance, if any.",
@@ -370,6 +419,20 @@ async function handleSubmit(e: SubmitEvent) {
     "allow-same-day-reservations": {
       "label": "Reservierungen am selben Tag",
       "description": "Ermöglicht den Beginn einer neuen Reservierung am selben Tag, an dem die vorherige Reservierung endet."
+    },
+    "confirmation": {
+      "title": "Reservierungsanfragen",
+      "description": "Für Standorte ohne Laden mit verlässlichen Öffnungszeiten, z. B. wenn Gegenstände bei Leuten zu Hause sind.",
+      "label": "Reservierungen müssen bestätigt werden",
+      "help": "Eine Reservierung ist eine Anfrage, die eine Verwaltung dieses Standorts annimmt oder ablehnt. Die ausleihende Person bekommt dann die Kontaktdaten des Standorts, um die Abholung zu vereinbaren. Es gibt keine Abhol-Erinnerung.",
+      "reminder-days": {
+        "label": "Erinnerung nach (Tagen)",
+        "description": "Die Verwaltung wird nach so vielen Tagen an eine unbeantwortete Anfrage erinnert."
+      },
+      "expiry-days": {
+        "label": "Verfällt nach (Tagen)",
+        "description": "Eine unbeantwortete Anfrage verfällt nach so vielen Tagen, spätestens an ihrem Starttag. Die ausleihende Person wird informiert, und der Gegenstand ist wieder frei."
+      }
     },
     "borrow-agreement": {
       "title": "Leihbedingungen",

@@ -90,6 +90,13 @@ export default defineI18nConfig(() => {
           cancellation_confirmation: "Cancellation Confirmation (User)",
           reservation_cancellation_location:
             "Cancellation Confirmation (Location)",
+          reservation_request: "Reservation Request (User)",
+          reservation_request_location: "Reservation Request (Location)",
+          reservation_request_reminder_location:
+            "Reservation Request Reminder (Location)",
+          reservation_accepted: "Request Accepted (User)",
+          reservation_rejected: "Request Declined (User)",
+          reservation_expired: "Request Expired (User)",
         },
       },
       de: {
@@ -177,6 +184,13 @@ export default defineI18nConfig(() => {
           cancellation_confirmation: "Stornierungsbestätigung (Nutzer)",
           reservation_cancellation_location:
             "Stornierungsbestätigung (Standort)",
+          reservation_request: "Reservierungsanfrage (Nutzer)",
+          reservation_request_location: "Reservierungsanfrage (Standort)",
+          reservation_request_reminder_location:
+            "Erinnerung an Reservierungsanfrage (Standort)",
+          reservation_accepted: "Anfrage angenommen (Nutzer)",
+          reservation_rejected: "Anfrage abgelehnt (Nutzer)",
+          reservation_expired: "Anfrage verfallen (Nutzer)",
         },
       },
     },

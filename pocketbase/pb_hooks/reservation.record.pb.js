@@ -176,6 +176,23 @@ onRecordCreateRequest((e) => {
     throw new BadRequestError("Borrow_agreement_not_accepted.");
   }
 
+  // Reservation requests: at locations that require confirmation, a
+  // reservation by a borrower waits for a manager to accept or reject it.
+  // Set by the server only.
+  /** @type {typeof import('./lib/reservationConfirmation')} */
+  const { needsConfirmation } = require(
+    `${__hooks}/lib/reservationConfirmation`
+  );
+  record.set(
+    "confirmation",
+    needsConfirmation(location) && !isSuperuser && !isAdmin && !isLocationUser
+      ? "pending"
+      : ""
+  );
+  record.set("decided_at", "");
+  record.set("decided_by", "");
+  record.set("decision_note", "");
+
   // Strip html out of message field
   // https://stackoverflow.com/a/51208595
   record.set(
@@ -232,6 +249,52 @@ onRecordUpdateRequest((e) => {
     requestUser &&
     requestUser.get("manager_locations") &&
     requestUser.get("manager_locations").includes(location.id);
+
+  // Deciding on a reservation request: only managers of the location and
+  // admins, and only once, while the request is pending
+  const original = record.original();
+  const isDeciding = [
+    "confirmation",
+    "decided_at",
+    "decided_by",
+    "decision_note",
+  ].some((field) => record.getString(field) !== original.getString(field));
+  if (isDeciding) {
+    /** @type {typeof import('./lib/reservationConfirmation')} */
+    const { canDecide, getStart } = require(
+      `${__hooks}/lib/reservationConfirmation`
+    );
+    if (!isSuperuser && !canDecide(requestUser, location.id)) {
+      throw new ForbiddenError("Confirmation_not_editable.");
+    }
+    if (original.getString("confirmation") !== "pending") {
+      throw new BadRequestError("Request_already_decided.");
+    }
+    if (original.getBool("cancelled")) {
+      throw new BadRequestError("Request_cancelled.");
+    }
+    const decision = record.getString("confirmation");
+    if (decision !== "accepted" && decision !== "rejected") {
+      throw new BadRequestError("Invalid_decision.");
+    }
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+    if (decision === "accepted" && getStart(original) < today) {
+      throw new BadRequestError("Request_start_passed.");
+    }
+    record.set(
+      "decision_note",
+      record
+        .getString("decision_note")
+        .replace(/<\/?("[^"]*"|'[^']*'|[^>])*(>|$)/g, "")
+    );
+    record.set("decided_at", new Date().toISOString());
+    record.set("decided_by", requestUser ? requestUser.id : "");
+    // A rejected request frees its dates
+    if (decision === "rejected") {
+      record.set("cancelled", true);
+    }
+  }
 
   // Make sure there is not already an open reservation with the same user
   // and product
@@ -333,6 +396,21 @@ onRecordCreateRequest((e) => {
     return;
   }
 
+  // Reservation request: ask the location to decide, and tell the borrower
+  // it's a request
+  if (record.getString("confirmation") === "pending") {
+    /** @type {typeof import('./lib/reservationConfirmation')} */
+    const { sendToBorrower, sendToLocation } = require(
+      `${__hooks}/lib/reservationConfirmation`
+    );
+    sendToLocation(record, "reservation_request_location");
+    if (requestUser && requestUser.get("id") === user.get("id")) {
+      sendToBorrower(record, "reservation_request");
+      saveSentEmail(record, "request");
+    }
+    return;
+  }
+
   const userName = user.get("name");
 
   const start = new Date(record.get("start").string().split(" ")[0]);
@@ -416,6 +494,24 @@ onRecordUpdateRequest((e) => {
   );
   if (end > originalEnd) {
     record = removeSentEmail(record, "end_reminder");
+  }
+
+  // A manager decided on a request: tell the borrower. A rejection sends its
+  // own email instead of the cancellation emails.
+  const decision = record.getString("confirmation");
+  if (
+    originalRecord.getString("confirmation") === "pending" &&
+    (decision === "accepted" || decision === "rejected")
+  ) {
+    /** @type {typeof import('./lib/reservationConfirmation')} */
+    const { sendToBorrower } = require(
+      `${__hooks}/lib/reservationConfirmation`
+    );
+    sendToBorrower(
+      record,
+      decision === "accepted" ? "reservation_accepted" : "reservation_rejected"
+    );
+    if (decision === "rejected") return;
   }
 
   // Reservation got cancelled, send confirmations

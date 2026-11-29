@@ -11,6 +11,11 @@ and this project adheres to
 
 ### Added
 
+- **Reservation requests:** locations can require a manager to accept or decline
+  each reservation, for example when items are kept at people's homes instead of
+  a store. Managers decide from links in the request email, and the borrower
+  gets the answer with the location's contact details, to arrange the pick-up.
+  Unanswered requests are reminded, then expire.
 - **Currency setting:** the currency of deposits can be set with the `currency`
   field on the `leihbase` record, as an ISO 4217 code such as `GBP` or `USD`
   (defaults to `EUR`).

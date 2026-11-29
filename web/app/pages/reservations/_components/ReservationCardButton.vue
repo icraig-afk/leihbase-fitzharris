@@ -90,14 +90,20 @@ const emit = defineEmits<{ click: [event: MouseEvent] }>();
     "cancelled": "Cancelled",
     "started": "Picked-up",
     "ended": "Returned",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "pending": "Waiting for confirmation",
+    "rejected": "Declined",
+    "expired": "No answer"
   },
   "de": {
     "new": "Neu",
     "cancelled": "Storniert",
     "started": "Abgehollt",
     "ended": "Zurückgebracht",
-    "overdue": "Überfällig"
+    "overdue": "Überfällig",
+    "pending": "Wartet auf Bestätigung",
+    "rejected": "Abgelehnt",
+    "expired": "Keine Antwort"
   }
 }
 </i18n>

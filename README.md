@@ -262,6 +262,24 @@ The reservations overview shows which users haven't accepted the current
 borrowing terms, and managers and admins can record an acceptance in the store
 from the reservation.
 
+#### Reservation requests
+
+For locations without a store with reliable opening hours, for example when
+items are kept at people's homes, admins can switch on 'Reservations need
+confirmation' in the admin section (Settings > Reservation requests).
+
+A reservation is then a request. The location's notification addresses get an
+email with links to accept or decline it, which open the request in the admin
+section after logging in. Managers can also decide from the reservation in the
+admin section. The borrower gets an email with the answer, an optional note, and
+the location's email and address, to arrange the pick-up with them. There is no
+pick-up reminder at these locations.
+
+A request holds its dates until it's answered. Unanswered requests are reminded
+after 2 days and expire after 4 days, or at the latest on their start date,
+which frees the dates and tells the borrower. Both can be changed in the
+settings. Reservations that managers create themselves don't need confirmation.
+
 #### Opening Hours
 
 Managers and admins can edit the opening hours of a location in the admin

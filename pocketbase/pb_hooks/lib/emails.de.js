@@ -73,4 +73,104 @@ Gegenstand: <a href="{PRODUCT_URL}">{PRODUCT_NAME}</a><br>
 Beginn: {RESERVATION_START}<br>
 Ende: {RESERVATION_END}`,
   },
+  reservation_request: {
+    subject: "Reservierungsanfrage für {PRODUCT_NAME}",
+    html: `Hallo {USER_NAME},<br>
+<br>
+danke für deine Anfrage, "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" vom {RESERVATION_START} bis zum {RESERVATION_END} auszuleihen.<br>
+<br>
+{LOCATION_NAME} nimmt sie an oder lehnt sie ab, und wir schicken dir die Antwort per E-Mail. Gibt es bis zum {EXPIRY_DATE} keine Antwort, verfällt die Anfrage und der Gegenstand ist wieder frei.<br>
+<br>
+Stornieren kannst du die Anfrage jederzeit in deiner <a href="{APP_URL}/reservations">Reservierungsübersicht</a>.<br>
+<br>
+Liebe Grüße,<br>
+Das {LOCATION_NAME}-Team`,
+  },
+  reservation_request_location: {
+    subject: "Reservierungsanfrage: {USER_NAME} - {PRODUCT_NAME}",
+    html: `Hi,<br>
+<br>
+{USER_NAME} (<a href="mailto:{USER_EMAIL}">{USER_EMAIL}</a>) möchte einen Gegenstand ausleihen. Bitte nimm die Anfrage an oder lehne sie ab.<br>
+<br>
+<strong>Details</strong><br>
+Standort: {LOCATION_NAME}<br>
+Gegenstand: <a href="{PRODUCT_URL}">{PRODUCT_NAME}</a><br>
+Beginn: {RESERVATION_START}<br>
+Ende: {RESERVATION_END}<br>
+{#if MESSAGE}
+<br>
+{USER_NAME} schreibt:<br>
+<blockquote>
+{MESSAGE}<br>
+</blockquote>
+{/if}
+<br>
+<a href="{ACCEPT_URL}">Annehmen</a> &nbsp;|&nbsp; <a href="{REJECT_URL}">Ablehnen</a><br>
+<br>
+Ohne Antwort verfällt die Anfrage am {EXPIRY_DATE}.`,
+  },
+  reservation_request_reminder_location: {
+    subject:
+      "Erinnerung: Reservierungsanfrage von {USER_NAME} - {PRODUCT_NAME}",
+    html: `Hi,<br>
+<br>
+{USER_NAME} (<a href="mailto:{USER_EMAIL}">{USER_EMAIL}</a>) wartet noch auf eine Antwort auf die Anfrage, "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" vom {RESERVATION_START} bis zum {RESERVATION_END} auszuleihen.<br>
+<br>
+<a href="{ACCEPT_URL}">Annehmen</a> &nbsp;|&nbsp; <a href="{REJECT_URL}">Ablehnen</a><br>
+<br>
+Ohne Antwort verfällt die Anfrage am {EXPIRY_DATE}.`,
+  },
+  reservation_accepted: {
+    subject: "Reservierung angenommen: {PRODUCT_NAME}",
+    html: `Hallo {USER_NAME},<br>
+<br>
+gute Nachrichten: {LOCATION_NAME} hat deine Anfrage angenommen, "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" vom {RESERVATION_START} bis zum {RESERVATION_END} auszuleihen.<br>
+{#if DECISION_NOTE}
+<br>
+Die Nachricht dazu:<br>
+<blockquote>
+{DECISION_NOTE}<br>
+</blockquote>
+{/if}
+<br>
+Bitte meldet euch, um die Abholung zu vereinbaren. Du kannst auf diese E-Mail antworten.<br>
+<br>
+<strong>{LOCATION_NAME}</strong><br>
+{#if LOCATION_EMAIL}E-Mail: <a href="mailto:{LOCATION_EMAIL}">{LOCATION_EMAIL}</a><br>{/if}
+{#if LOCATION_ADDRESS}Adresse: {LOCATION_ADDRESS}<br>{/if}
+<br>
+Stornieren kannst du jederzeit in deiner <a href="{APP_URL}/reservations">Reservierungsübersicht</a>.<br>
+<br>
+Liebe Grüße,<br>
+Das {LOCATION_NAME}-Team`,
+  },
+  reservation_rejected: {
+    subject: "Reservierung abgelehnt: {PRODUCT_NAME}",
+    html: `Hallo {USER_NAME},<br>
+<br>
+leider kann {LOCATION_NAME} dir "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" vom {RESERVATION_START} bis zum {RESERVATION_END} nicht ausleihen.<br>
+{#if DECISION_NOTE}
+<br>
+Die Nachricht dazu:<br>
+<blockquote>
+{DECISION_NOTE}<br>
+</blockquote>
+{/if}
+<br>
+Vielleicht hat ein anderer Standort einen, oder du probierst andere Tage: <a href="{APP_URL}">Gegenstände ansehen</a>.<br>
+<br>
+Liebe Grüße,<br>
+Das {LOCATION_NAME}-Team`,
+  },
+  reservation_expired: {
+    subject: "Keine Antwort auf deine Anfrage für {PRODUCT_NAME}",
+    html: `Hallo {USER_NAME},<br>
+<br>
+{LOCATION_NAME} hat auf deine Anfrage, "<a href="{PRODUCT_URL}">{PRODUCT_NAME}</a>" vom {RESERVATION_START} bis zum {RESERVATION_END} auszuleihen, nicht rechtzeitig geantwortet. Die Anfrage ist deshalb verfallen.<br>
+<br>
+Vielleicht hat ein anderer Standort einen, oder du probierst es noch einmal: <a href="{APP_URL}">Gegenstände ansehen</a>.<br>
+<br>
+Liebe Grüße,<br>
+Das {LOCATION_NAME}-Team`,
+  },
 };

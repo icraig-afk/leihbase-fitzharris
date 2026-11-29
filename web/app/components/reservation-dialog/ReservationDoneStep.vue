@@ -2,12 +2,15 @@
   <div class="done" data-testid="reservation-success">
     <span class="icon" aria-hidden="true"><Check /></span>
     <Heading is="h3" size="md">
-      {{ t("reserved", { product: product.name }) }}
+      {{ t(isRequest ? "requested" : "reserved", { product: product.name }) }}
     </Heading>
     <p class="dates">
       {{ formatDate(reservation.start, "dd, D MMM YYYY", locale) }}
       –
       {{ formatDate(reservation.end, "dd, D MMM YYYY", locale) }}
+    </p>
+    <p v-if="isRequest" class="request" data-testid="reservation-request-info">
+      {{ t("request_info") }}
     </p>
     <i18n-t keypath="overview" tag="p" class="overview">
       <NuxtLink
@@ -37,11 +40,14 @@ import Button from "../core/Button.vue";
 import Heading from "../core/Heading.vue";
 
 // Last step of the dialog, confirming the reservation
-defineProps<{
+const props = defineProps<{
   product: Product;
   reservation: Reservation;
 }>();
 const emit = defineEmits<{ close: [] }>();
+
+// At locations where a manager confirms each reservation, it's a request
+const isRequest = computed(() => props.reservation.confirmation === "pending");
 
 const { t, locale } = useI18n({ useScope: "local" });
 </script>
@@ -74,6 +80,7 @@ const { t, locale } = useI18n({ useScope: "local" });
   }
 }
 .dates,
+.request,
 .overview {
   margin: 0;
 }
@@ -86,12 +93,16 @@ const { t, locale } = useI18n({ useScope: "local" });
 {
   "en": {
     "reserved": "{product} is reserved",
+    "requested": "Request for {product} sent",
+    "request_info": "The location will accept or decline your request, and you'll get an email with their answer. Then get in touch with them to arrange the pick-up.",
     "overview": "You can also find it in your {0}.",
     "overview_link": "reservations",
     "close_button": "Close"
   },
   "de": {
     "reserved": "{product} ist reserviert",
+    "requested": "Anfrage für {product} gesendet",
+    "request_info": "Der Standort nimmt deine Anfrage an oder lehnt sie ab, und du bekommst die Antwort per E-Mail. Dann meldet ihr euch, um die Abholung zu vereinbaren.",
     "overview": "Du findest sie auch in deinen {0}.",
     "overview_link": "Reservierungen",
     "close_button": "Schließen"

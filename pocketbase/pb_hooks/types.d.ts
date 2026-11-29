@@ -4,7 +4,13 @@ type TemplateName =
   | "reservation_start_reminder"
   | "reservation_end_reminder"
   | "cancellation_confirmation"
-  | "reservation_cancellation_location";
+  | "reservation_cancellation_location"
+  | "reservation_request"
+  | "reservation_request_location"
+  | "reservation_request_reminder_location"
+  | "reservation_accepted"
+  | "reservation_rejected"
+  | "reservation_expired";
 
 /**
  * Opening hours of a location, see `OpeningHours` in web/lib/openingHours.ts

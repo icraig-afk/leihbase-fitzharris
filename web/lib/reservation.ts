@@ -16,7 +16,17 @@ export function isToday(reservation: {
 }
 
 export function getReservationStatus(reservation: Reservation) {
-  if (reservation.cancelled) return ReservationStatus.Cancelled;
+  if (reservation.cancelled) {
+    // Rejected and expired requests are also cancelled, to free their dates
+    if (reservation.confirmation === "rejected") {
+      return ReservationStatus.Rejected;
+    }
+    if (reservation.confirmation === "expired") {
+      return ReservationStatus.Expired;
+    }
+    return ReservationStatus.Cancelled;
+  }
+  if (reservation.confirmation === "pending") return ReservationStatus.Pending;
   if (reservation.ended) return ReservationStatus.Ended;
   if (reservation.started) {
     if (new Date(reservation.end) < startOfToday.toJSDate()) {
@@ -25,4 +35,16 @@ export function getReservationStatus(reservation: Reservation) {
     return ReservationStatus.Started;
   }
   return ReservationStatus.New;
+}
+
+/**
+ * If a reservation is closed without being borrowed: cancelled, rejected or
+ * expired
+ */
+export function isClosed(status: ReservationStatus | null | undefined) {
+  return (
+    status === ReservationStatus.Cancelled ||
+    status === ReservationStatus.Rejected ||
+    status === ReservationStatus.Expired
+  );
 }
