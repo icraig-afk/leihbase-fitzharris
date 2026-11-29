@@ -129,7 +129,6 @@
             :label="t('confirmation.reminder-days.label')"
             :description="t('confirmation.reminder-days.description')"
             :value="location.confirmation_reminder_days || 2"
-            :error="fieldError('confirmation_reminder_days')"
             class="max-w"
           />
           <Input
@@ -138,7 +137,6 @@
             :label="t('confirmation.expiry-days.label')"
             :description="t('confirmation.expiry-days.description')"
             :value="location.confirmation_expiry_days || 4"
-            :error="fieldError('confirmation_expiry_days')"
             class="max-w"
           />
         </template>

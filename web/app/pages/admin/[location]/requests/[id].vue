@@ -88,13 +88,13 @@
 import { formatDate } from "@@/lib/date";
 import type { Location } from "@@/models/location";
 import type { Reservation } from "@@/models/reservation";
-import AdminHeader from "@/components/admin/AdminHeader.vue";
 import Alert from "@/components/core/Alert.vue";
 import Button from "@/components/core/Button.vue";
 import Container from "@/components/core/Container.vue";
 import Textarea from "@/components/core/Textarea.vue";
 import PageAlert from "@/components/page-alert/PageAlert.vue";
 import { ClientResponseError } from "pocketbase";
+import AdminHeader from "../components/AdminHeader.vue";
 import AdminNav from "../components/AdminNav.vue";
 
 const { t, locale } = useI18n({ useScope: "local" });
