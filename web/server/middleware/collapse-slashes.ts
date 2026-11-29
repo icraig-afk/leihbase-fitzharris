@@ -5,7 +5,7 @@
  */
 export default defineEventHandler((event) => {
   const url = event.node.req.url || "";
-  if (/^\/[/\]/.test(url)) {
-    return sendRedirect(event, `/${url.replace(/^[/\]+/, "")}`, 301);
+  if (/^\/[/\\]/.test(url)) {
+    return sendRedirect(event, `/${url.replace(/^[/\\]+/, "")}`, 301);
   }
 });
