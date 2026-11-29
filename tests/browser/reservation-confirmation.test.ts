@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Reservation } from "../../web/models/reservation";
 import { createLocation } from "../lib/location";
+import { login } from "../lib/login";
 import { waitForMail } from "../lib/mail";
 import { createProduct } from "../lib/product";
 import { closeReservationDialog, reserve } from "../lib/reservation";
@@ -26,12 +27,7 @@ test.describe("reservation requests", () => {
     // The borrower requests the item
     const email = `borrower-${uniqueId()}@example.com`;
     const borrower = await createUser(email, DEFAULT_PASSWORD);
-    await page.goto("/login");
-    await waitForHydration(page);
-    await page.getByTestId("email-input").fill(email);
-    await page.getByTestId("password-input").fill(DEFAULT_PASSWORD);
-    await page.getByTestId("submit-button").click();
-    await page.waitForURL(/\/profile/);
+    await login(page, email, DEFAULT_PASSWORD);
     // Directly, as the new location's product may not be on the first page
     await page.goto(`/l/${location.slug}/p/${product.id}`);
     await reserve(page, 0, 1);
