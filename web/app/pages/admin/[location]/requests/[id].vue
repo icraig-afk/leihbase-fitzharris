@@ -9,11 +9,7 @@
     <PageAlert class="banner" />
 
     <AdminNav v-if="location" :location="location" />
-    <AdminHeader
-      v-if="location"
-      :title="t('title')"
-      :subtitle="location.name"
-    />
+    <AdminHeader v-if="location" :title="t('title')" :location="location" />
 
     <div v-if="reservation" class="lb-stack request">
       <dl class="details">
