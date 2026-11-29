@@ -10,6 +10,7 @@
       <ProductGrid
         v-if="locations.length > 0"
         :locations="locations"
+        :exclude-location-ids="inactiveLocationIds"
         base-path="/search"
       />
       <p v-else>{{ t("no_locations") }}</p>
@@ -28,13 +29,15 @@ const { t } = useI18n({ useScope: "local" });
 const { pb } = usePocketbase();
 const { leihbase } = useLeihbase();
 
+// All locations: products of the active ones are shown, by excluding the
+// inactive ones
 const { data } = await useAsyncData("search-locations", () =>
-  pb.collection("public_locations").getFullList<Location>({
-    filter: "active = true",
-    sort: "name",
-  })
+  pb.collection("public_locations").getFullList<Location>({ sort: "name" })
 );
-const locations = computed(() => data.value ?? []);
+const locations = computed(() => (data.value ?? []).filter((l) => l.active));
+const inactiveLocationIds = computed(() =>
+  (data.value ?? []).filter((l) => !l.active).map((l) => l.id)
+);
 
 useHead({
   title: `${t("title")} | ${leihbase.name}`,

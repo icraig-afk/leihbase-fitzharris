@@ -98,6 +98,11 @@ const props = defineProps<{
    */
   locations?: Location[];
   /**
+   * With `locations`: the ids of all other (inactive) locations. Products are
+   * then filtered by excluding these, which stays short with many locations
+   */
+  excludeLocationIds?: string[];
+  /**
    * Path the grid's own links (search, category, paging) point to, defaults
    * to the location page
    */
@@ -217,6 +222,13 @@ function getFilter() {
     const locationIds = [...locationsById.value.keys()];
     if (locationIds.length === 0) {
       filter.push('id = ""');
+    } else if (props.excludeLocationIds) {
+      // One condition per location makes the filter too long with many
+      // locations, so exclude the (usually few) other locations instead
+      props.excludeLocationIds.forEach((id, i) => {
+        filter.push(`location != {:exclude${i}}`);
+        args[`exclude${i}`] = id;
+      });
     } else {
       filter.push(
         `(${locationIds.map((_, i) => `location = {:location${i}}`).join(" || ")})`
