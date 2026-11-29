@@ -100,9 +100,9 @@ function escapeHtml(text) {
  * @param {core.Record} reservation with location, product and user expanded
  */
 function getVars(reservation) {
-  /** @type {typeof import('./email')} */
-  const { formatDate } = require(`${__hooks}/lib/email`);
-  const locale = $os.getenv("CONFIG_LOCALE") || "en";
+  /** @type {typeof import('./locale')} */
+  const { formatDate, getLocale } = require(`${__hooks}/lib/locale`);
+  const locale = getLocale();
   const appUrl = $app.settings().meta.appURL;
   const location = reservation.expandedOne("location");
   const product = reservation.expandedOne("product");
@@ -143,7 +143,7 @@ function sendToBorrower(reservation, templateName) {
     reservation.expandedOne("location"),
     templateName,
     user.getString("email"),
-    $os.getenv("CONFIG_LOCALE") || "en",
+    require(`${__hooks}/lib/locale`).getLocale(),
     getVars(reservation)
   );
 }
@@ -166,7 +166,7 @@ function sendToLocation(reservation, templateName) {
     location,
     templateName,
     addresses,
-    $os.getenv("CONFIG_LOCALE") || "en",
+    require(`${__hooks}/lib/locale`).getLocale(),
     getVars(reservation)
   );
 }
