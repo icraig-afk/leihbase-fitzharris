@@ -24,8 +24,10 @@ const TEMPLATE_NAMES = [
 // Emails sent for a reservation, so each is sent once
 const SENT_EMAILS = ["request", "request_reminder"];
 
-const PUBLIC_LOCATIONS_QUERY = (extraColumns) =>
-  `SELECT id, name, address, email, description, slug, active, opening_hours, links, max_reservation_days, reservation_system, reservation_start_limit, borrow_agreement, borrow_agreement_optional, ${extraColumns}created, updated FROM location`;
+// The column is added to the existing public_locations query, which may
+// differ between instances (e.g. a customised borrow_agreement column)
+const AFTER = "borrow_agreement_optional,";
+const COLUMN = " reservation_confirmation,";
 
 migrate(
   (app) => {
@@ -101,8 +103,12 @@ migrate(
     app.save(reservations);
 
     const publicLocations = app.findCollectionByNameOrId(PUBLIC_LOCATIONS);
-    publicLocations.viewQuery = PUBLIC_LOCATIONS_QUERY(
-      "reservation_confirmation, "
+    if (publicLocations.viewQuery.indexOf(AFTER) === -1) {
+      throw new Error(`public_locations: "${AFTER}" not found in the query`);
+    }
+    publicLocations.viewQuery = publicLocations.viewQuery.replace(
+      AFTER,
+      AFTER + COLUMN
     );
     app.save(publicLocations);
 
@@ -118,7 +124,7 @@ migrate(
     app.save(emailTemplates);
 
     const publicLocations = app.findCollectionByNameOrId(PUBLIC_LOCATIONS);
-    publicLocations.viewQuery = PUBLIC_LOCATIONS_QUERY("");
+    publicLocations.viewQuery = publicLocations.viewQuery.replace(COLUMN, "");
     app.save(publicLocations);
 
     const reservations = app.findCollectionByNameOrId(RESERVATIONS);
