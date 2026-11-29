@@ -150,7 +150,6 @@ function notifyAdminsOfNewNeighbour(user) {
   /** @type {typeof import('./locale')} */
   const { getLocale, getLanguage } = require(`${__hooks}/lib/locale`);
   const locale = getLocale();
-  const settings = $app.settings();
   const address = getAddress(user);
   const addressLine = escapeHtml(
     [`${address.house_number} ${address.street}`, address.address_extra]
@@ -159,7 +158,7 @@ function notifyAdminsOfNewNeighbour(user) {
   );
   const name = escapeHtml(user.getString("name"));
   const email = escapeHtml(user.getString("email"));
-  const link = `${settings.meta.appURL}/admin/neighbours`;
+  const link = `${require(`${__hooks}/lib/email`).getAppUrl()}/admin/neighbours`;
 
   const text =
     getLanguage(locale) === "de"

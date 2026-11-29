@@ -95,7 +95,7 @@ function sendReminders(location, type) {
 
     const start = new Date(reservation.get("start").string().split(" ")[0]);
     const end = new Date(reservation.get("end").string().split(" ")[0]);
-    const appUrl = $app.settings().meta.appURL;
+    const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
 
     const openingHours = parseOpeningHours(location);
     const startOpenHours = openingHours

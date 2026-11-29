@@ -103,7 +103,7 @@ function getVars(reservation) {
   /** @type {typeof import('./locale')} */
   const { formatDate, getLocale } = require(`${__hooks}/lib/locale`);
   const locale = getLocale();
-  const appUrl = $app.settings().meta.appURL;
+  const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
   const location = reservation.expandedOne("location");
   const product = reservation.expandedOne("product");
   const user = reservation.expandedOne("user");

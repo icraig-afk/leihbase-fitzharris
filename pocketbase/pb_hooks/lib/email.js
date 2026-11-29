@@ -152,6 +152,16 @@ const emailTemplateVars = {
  **/
 
 /**
+ * The website's address for links in emails, from the Application URL setting,
+ * without a trailing slash: "https://example.com/" + "/login" would give
+ * "https://example.com//login", which isn't found
+ * @returns {string}
+ */
+function getAppUrl() {
+  return String($app.settings().meta.appURL || "").replace(/\/+$/, "");
+}
+
+/**
  * Formats currency for use in email templates
  * @param {number} n
  * @param {string} locale
@@ -431,6 +441,7 @@ function renderPreviewTemplate(templateSubject, templateHtml, templateName) {
 }
 
 module.exports = {
+  getAppUrl,
   sendLocationTemplateEmail,
   getSenderInfo,
   formatCurrency,

@@ -242,7 +242,7 @@ function sendRequestEmail(request, recipient, token) {
   /** @type {typeof import('./locale')} */
   const { getLocale, getLanguage } = require(`${__hooks}/lib/locale`);
   const locale = getLocale();
-  const appUrl = $app.settings().meta.appURL;
+  const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
   const name = request.getString("requester_first_name");
   const description = request.getString("description");
   const shortDescription =
@@ -384,7 +384,7 @@ function sendYesEmail(request, response) {
   /** @type {typeof import('./locale')} */
   const { getLocale, getLanguage } = require(`${__hooks}/lib/locale`);
   const locale = getLocale();
-  const appUrl = $app.settings().meta.appURL;
+  const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
   const requester = $app.findRecordById(
     "users",
     request.getString("requester")

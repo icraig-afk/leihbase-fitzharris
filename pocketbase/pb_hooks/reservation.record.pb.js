@@ -363,7 +363,7 @@ onRecordCreateRequest((e) => {
   const { getNotificationEmailAddresses } = require(`${__hooks}/lib/location`);
 
   const locale = getLocale();
-  const appUrl = $app.settings().meta.appURL;
+  const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
 
   const { record } = e;
   if (!record) {
@@ -523,7 +523,7 @@ onRecordUpdateRequest((e) => {
     const user = record.expandedOne("user");
     const start = new Date(record.get("start").string().split(" ")[0]);
     const end = new Date(record.get("end").string().split(" ")[0]);
-    const appUrl = $app.settings().meta.appURL;
+    const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
 
     // Notify the user if they do the cancellation themselves
     if (user && requestUser && requestUser.get("id") === user.get("id")) {

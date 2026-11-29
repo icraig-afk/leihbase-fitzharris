@@ -39,7 +39,7 @@ function maskAddress(address) {
  */
 function formatAlert({ subject, to, error, suppressed }) {
   const appName = $app.settings().meta.appName;
-  const appUrl = $app.settings().meta.appURL;
+  const appUrl = require(`${__hooks}/lib/email`).getAppUrl();
   const lines = [
     `⚠️ **Email failed to send** (${appName}, ${appUrl})`,
     `**Subject:** ${subject || "(none)"}`,

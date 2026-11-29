@@ -196,7 +196,7 @@ function sendWarning(user, closingDate) {
   const { getLocale, getLanguage } = require(`${__hooks}/lib/locale`);
   const locale = getLocale();
   const settings = $app.settings();
-  const loginUrl = `${settings.meta.appURL}/login`;
+  const loginUrl = `${require(`${__hooks}/lib/email`).getAppUrl()}/login`;
   const date = closingDate.toLocaleDateString(
     getLanguage(locale) === "de" ? "de-DE" : "en-GB",
     { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
